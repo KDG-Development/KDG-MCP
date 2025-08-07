@@ -1,0 +1,13 @@
+C:\Users\BrandynLordi\repositories\meals-on-wheels\KDG.MCP\bin\Debug\net8.0\KDG.MCP.deps.json
+C:\Users\BrandynLordi\repositories\meals-on-wheels\KDG.MCP\bin\Debug\net8.0\KDG.MCP.dll
+C:\Users\BrandynLordi\repositories\meals-on-wheels\KDG.MCP\bin\Debug\net8.0\KDG.MCP.pdb
+C:\Users\BrandynLordi\repositories\meals-on-wheels\KDG.MCP\obj\Debug\net8.0\KDG.MCP.csproj.AssemblyReference.cache
+C:\Users\BrandynLordi\repositories\meals-on-wheels\KDG.MCP\obj\Debug\net8.0\KDG.MCP.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\BrandynLordi\repositories\meals-on-wheels\KDG.MCP\obj\Debug\net8.0\KDG.MCP.AssemblyInfoInputs.cache
+C:\Users\BrandynLordi\repositories\meals-on-wheels\KDG.MCP\obj\Debug\net8.0\KDG.MCP.AssemblyInfo.cs
+C:\Users\BrandynLordi\repositories\meals-on-wheels\KDG.MCP\obj\Debug\net8.0\KDG.MCP.csproj.CoreCompileInputs.cache
+C:\Users\BrandynLordi\repositories\meals-on-wheels\KDG.MCP\obj\Debug\net8.0\KDG.MCP.sourcelink.json
+C:\Users\BrandynLordi\repositories\meals-on-wheels\KDG.MCP\obj\Debug\net8.0\KDG.MCP.dll
+C:\Users\BrandynLordi\repositories\meals-on-wheels\KDG.MCP\obj\Debug\net8.0\refint\KDG.MCP.dll
+C:\Users\BrandynLordi\repositories\meals-on-wheels\KDG.MCP\obj\Debug\net8.0\KDG.MCP.pdb
+C:\Users\BrandynLordi\repositories\meals-on-wheels\KDG.MCP\obj\Debug\net8.0\ref\KDG.MCP.dll
