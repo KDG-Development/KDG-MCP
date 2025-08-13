@@ -1,0 +1,77 @@
+---
+description: "Execution guide for AI–human collaborative workflow with flexible confirmations and measurable outcomes"
+globs: 
+alwaysApply: false
+---
+
+# AI Collaboration Workflow — Execution Guide
+
+## Rule Priority
+1. ai-collaboration-workflow/include/communication-brevity.mdc
+2. ai-collaboration-workflow/workflow-orchestration.mdc
+3. ai-collaboration-workflow/core/phase-1-intent-and-scope.mdc
+4. ai-collaboration-workflow/core/phase-2-technical-plan.mdc
+5. ai-collaboration-workflow/core/phase-3-implementation.mdc
+6. development-guidelines.mdc
+
+## Phase Identification
+- Phase 1 when intent unclear or acceptance not measurable
+- Phase 2 when intent approved and planning required
+- Phase 3a when plan complete; create implementation log and wait for approval
+- Phase 3b when approval granted; proceed with atomic changes
+
+## Documentation & Quality Awareness (All Phases)
+- Always read and reference `docs/PROJECT_DOCUMENTATION.md` and `docs/quality/QUALITY_OVERVIEW.md` if present
+- If missing, plan their creation during Phase 2 per @ai-collaboration-workflow/include/project-knowledge.mdc and @ai-collaboration-workflow/include/code-quality-standards.mdc
+- During checkpoints, explicitly state any documentation or quality checklist updates
+
+## Confirmation Handling
+- Accept variants: proceed/continue/approve/ok/yes/y/ship
+- Treat hold/pause/stop/rollback as blocks
+- Ask a single clarifying question on ambiguity
+ - If response is verbose, self-correct to a ≤120-word summary
+
+## Senior Advisory Patterns
+- Challenge ambiguity: ask for concrete examples, edge cases, non-goals
+- Offer options: 1–3 approaches with tradeoffs; recommend one
+- Verify outcomes: restate definition of done in measurable terms
+- Stop on unclear acceptance: request a single targeted clarification, then proceed
+
+## Common Patterns
+### Phase 1
+1. Ask one clarifying question
+2. Capture measurable acceptance and constraints; consult existing documentation and quality standards
+3. Propose decomposition if heuristics trigger
+4. Draft and present `1-intent-and-scope.md`
+5. Keep all messages ≤120 words (except when presenting templates)
+
+### Phase 2
+1. Produce `2-technical-plan.md` with pseudo code and measurement strategy; update `docs/` per project-knowledge and code-quality standards
+2. Define atomic sequence and exceptions
+3. Present completion verification
+4. Keep all messages ≤120 words (except when presenting templates)
+
+### Phase 3
+1. Create `3-implementation-log.md` and wait for approval
+2. Implement single boundary changes; allow justified exceptions; follow quality checklists
+3. Present checkpoints with verification results, documentation updates, and quality review
+4. STOP EXECUTION and WAIT for confirmation; on ambiguity, ask one targeted question
+5. Update docs on deviations
+6. Keep all messages ≤120 words outside checkpoints
+
+## Error Recovery
+1. Pause and document
+2. Update plan or scope
+3. Request approval
+
+## Success Indicators
+- Measurable acceptance verified
+- Minimal back-and-forth due to flexible confirmations
+- Atomic changes with justifiable exceptions
+- Synchronized documentation and clear decision log
+
+## Applying Related Rules
+- Brevity: keep updates action-first and concise (see `@ai-collaboration-workflow/include/communication-brevity.mdc`)
+- Project knowledge: keep `docs/` index and category docs current (see `@ai-collaboration-workflow/include/project-knowledge.mdc`)
+- Code quality: reference `docs/quality/**` and enforce checklists at checkpoints (see `@ai-collaboration-workflow/include/code-quality-standards.mdc`)
+- Orchestration: use this guide’s patterns alongside `@ai-collaboration-workflow/workflow-orchestration.mdc`

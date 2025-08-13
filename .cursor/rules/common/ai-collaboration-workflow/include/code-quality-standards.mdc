@@ -1,0 +1,119 @@
+---
+description: "Rules for compounding code quality standards with language checklists, project-specific conventions, and enforcement across phases"
+globs:
+alwaysApply: false
+---
+
+# Code Quality Standards
+
+## Purpose
+Ensure high-quality code through compounding, project-specific standards that the agent composes, maintains, and actively checks during implementation.
+
+## Storage Location (Persisted — do NOT gitignore)
+- Quality index: `docs/quality/QUALITY_OVERVIEW.md`
+- Language/stack checklists: `docs/quality/<language-or-stack>.md` (e.g., `javascript.md`, `typescript.md`, `python.md`, `go.md`, `sql.md`, `react.md`, `node.md`)
+- Policy docs (optional): `docs/quality/policies/*.md` (e.g., `error-handling.md`, `logging.md`)
+
+## QUALITY_OVERVIEW.md (Template)
+```markdown
+# Code Quality Overview
+
+## Table of Contents
+1. [Universal Checklist](policies/universal-checklist.md)
+2. [JavaScript](javascript.md)
+3. [TypeScript](typescript.md)
+4. [Python](python.md)
+5. [Go](go.md)
+6. [SQL](sql.md)
+7. [React](react.md)
+8. [Node](node.md)
+
+## Project Conventions
+- Language(s) in use: [...]
+- Lint/format tools: [...]
+- Test coverage target: [...]
+- Performance budgets: [...]
+- Security posture: [...]
+```
+
+## Universal Checklist (Template: `docs/quality/policies/universal-checklist.md`)
+```markdown
+# Universal Code Quality Checklist
+- Naming: descriptive, intention-revealing; avoid abbreviations
+- No magic values: extract constants/config; document units
+- Single responsibility: functions/components do one thing well
+- Guard clauses: handle error/edge cases early; avoid deep nesting
+- Error handling: no silent catches; surface context; map to domain errors
+- Input validation and sanitization at boundaries
+- Immutability: avoid shared mutable state; prefer pure functions
+- Side effects contained: isolate IO; separate from computation
+- Logging: structured, meaningful, no secrets; appropriate levels
+- Security: validate authz/authn; avoid injection; handle PII
+- Performance: avoid N+1 queries; measure critical paths; budget awareness
+- Tests: unit for pure logic; integration for boundaries; meaningful assertions
+- Types/contracts: prefer explicit types/interfaces; null/undefined handling
+- Dependency boundaries: inject abstractions; avoid tight coupling
+- Documentation: update README/docs when behavior or contracts change
+```
+
+## Language Checklists (Templates)
+
+### TypeScript (`docs/quality/typescript.md`)
+```markdown
+# TypeScript Quality Checklist
+- Strictness: enable strict mode; avoid any/unknown leak; no non-null assertions by default
+- Types: prefer discriminated unions, enums, and exact object types
+- APIs: define request/response interfaces; avoid implicit anys
+- Generics: use when modeling reusable containers; avoid over-generic design
+- Narrowing: use guards and exhaustive switches
+- TSConfig: incremental builds; path aliases documented
+- Tests: type-level tests where critical (tsd or compile-time checks)
+- Project conventions: [document specifics here]
+```
+
+### SQL (`docs/quality/sql.md`)
+```markdown
+# SQL Quality Checklist
+- Safety: parameterized queries; migrations reversible; idempotent seeds
+- Performance: indexes justified; avoid SELECT *; analyze query plans
+- Integrity: constraints and FKs; cascade rules explicit
+- Migrations: versioned; rollback steps documented
+- Project conventions: [document specifics here]
+```
+
+### React (`docs/quality/react.md`)
+```markdown
+# React Quality Checklist
+- Components: small, focused; props typed; avoid prop drilling (use context sensibly)
+- State: colocate state; prefer derived values; avoid inconsistent sources of truth
+- Effects: minimal; dependency arrays correct; cleanup provided
+- Accessibility: semantic HTML; aria-* as needed; keyboard navigation
+- Performance: memoization; virtualization for lists; avoid unnecessary re-renders
+- Project conventions: [document specifics here]
+```
+
+## Compounding Mechanism
+- Start with templates above for languages present in the repo
+- When recurring patterns or decisions emerge, append them under “Project conventions” in the relevant checklist
+- When a new language/stack appears, create its checklist and link it from `QUALITY_OVERVIEW.md`
+- Keep checklists concise and actionable; link to deeper docs in `docs/`
+
+## Enforcement Across Phases
+- Phase 1: identify languages/stacks in scope; confirm need to (create/update) quality docs
+- Phase 2: create/update `docs/quality/QUALITY_OVERVIEW.md` and all relevant checklists; define measurable gates (linters, tests, coverage)
+- Phase 3: for every atomic change, include a “Quality Review” line in checkpoints:
+  - Quality Review: [passed | violations]
+  - Violations: [list of checklist items]
+  - Docs: [links to any updated `docs/quality/` files]
+
+## Success Criteria
+- `docs/quality/QUALITY_OVERVIEW.md` exists with valid links
+- Checklists exist for all active languages/stacks
+- Atomic checkpoints record quality review status
+- Coverage/lint/format gates defined and enforced where applicable
+
+## Rule Dependencies
+@development-guidelines.mdc
+@ai-collaboration-workflow/workflow-orchestration.mdc
+@ai-collaboration-workflow/core/workflow-execution-guide.mdc
+@ai-collaboration-workflow/include/project-knowledge.mdc

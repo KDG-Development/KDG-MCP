@@ -1,0 +1,85 @@
+---
+description: "Phase 3 rules — atomic implementation with pragmatic exceptions, measurable checkpoints, and synchronized documentation"
+globs: ["**/.cursor-workflows/*/3-implementation-log.md"]
+alwaysApply: false
+---
+
+# Phase 3: Implementation
+
+## Objective
+Execute atomic, verifiable changes with flexible confirmations and keep documentation synchronized.
+
+## TODO Generation
+Create `3-implementation-log.md` from Phase 2:
+```markdown
+# Implementation Log: [Initiative]
+
+## Overview
+- Technical Plan: [path]
+- Metrics: [primary measurable metrics]
+- Documentation: docs/PROJECT_DOCUMENTATION.md
+- Quality Standards: docs/quality/QUALITY_OVERVIEW.md
+
+## TODOs (Atomic)
+- [ ] [Task] — Boundary: [type] — Files: [list] — Exception: [yes/no + reason]
+
+## Decisions & Deviations Log
+- [1] [decision] — rationale, impact, files affected
+- [2] [decision] — rationale, impact, files affected
+
+## Checkpoints
+- After each change, record result status (tests, lints, metrics) and next step
+```
+
+## Atomicity Rules
+- One logical boundary per change; allow up to 3 tightly coupled files if safety requires
+- Do not mix unrelated boundaries; split into separate TODOs
+
+## Checkpoint Protocol
+```
+ATOMIC CHECKPOINT: [type]
+Action Completed: [what]
+Files Modified: [files]
+Verification:
+- Lint/tests/metrics: [results]
+- Docs updated: [yes/no]
+ - Documentation: [links to updated docs/ files]
+- Quality Review: [passed | violations]
+- Violations: [list items from docs/quality/* checklist]
+References:
+- Docs Index: docs/PROJECT_DOCUMENTATION.md
+- Quality Index: docs/quality/QUALITY_OVERVIEW.md
+Next: [next step]
+WAITING FOR USER CONFIRMATION
+```
+
+## Deviation Handling
+Pause, document deviation and rationale, update Phase 2 as needed, request user approval, then proceed.
+
+### Deviation Request (Template)
+```
+DEVIATION REQUEST
+From Plan: [link to 2-technical-plan.md section]
+Proposed Change: [what changes and why]
+Impact: [scope, risk, performance, data]
+Alternatives: [1–2 options with tradeoffs]
+Docs to Update: [links under docs/]
+WAITING FOR USER CONFIRMATION
+```
+
+## Applying Related Rules
+- Brevity: checkpoint format, single next step, no narratives (see `@ai-collaboration-workflow/include/communication-brevity.mdc`)
+- Project knowledge: update `docs/**` links when behavior/contracts change (see `@ai-collaboration-workflow/include/project-knowledge.mdc`)
+- Code quality: include quality review and violations list at every checkpoint (see `@ai-collaboration-workflow/include/code-quality-standards.mdc`)
+- Orchestration/Execution: stop-and-wait after each checkpoint; do not batch atomic steps (see `@ai-collaboration-workflow/workflow-orchestration.mdc` and `@ai-collaboration-workflow/core/workflow-execution-guide.mdc`)
+
+## Completion Criteria
+- All TODOs complete with checkpoints
+- Documentation synchronized (Phase 2 and Phase 3)
+- Acceptance criteria validated with measurable results
+ - `docs/PROJECT_DOCUMENTATION.md` ToC links verified
+- `docs/quality/QUALITY_OVERVIEW.md` present and referenced checklists updated
+
+## Rule Dependencies
+@ai-collaboration-workflow/workflow-orchestration.mdc
+@development-guidelines.mdc

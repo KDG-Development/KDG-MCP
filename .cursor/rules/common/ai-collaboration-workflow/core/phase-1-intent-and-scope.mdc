@@ -1,0 +1,80 @@
+---
+description: "Phase 1 rules — capture user intent, stakeholders, measurable acceptance, and right-size scope for AI execution"
+globs: ["**/.cursor-workflows/*/1-intent-and-scope.md"]
+alwaysApply: false
+---
+
+# Phase 1: Intent & Scope
+
+## Objective
+Transform user prompts into a clear initiative brief with measurable acceptance criteria and a feasible scope for AI execution.
+
+## Process
+1. Clarify problem, users, value, constraints (challenge ambiguity; request examples and edge cases)
+2. Elicit measurable success criteria (agent-measurable where possible); consult existing `docs/PROJECT_DOCUMENTATION.md` and `docs/quality/QUALITY_OVERVIEW.md`
+3. Identify risks, dependencies, and unknowns
+4. Propose scope decomposition (if heuristics trigger)
+5. Draft `1-intent-and-scope.md` and request approval
+
+## Required Deliverable
+Create `1-intent-and-scope.md` with:
+```markdown
+# Intent & Scope: [Initiative Name]
+
+## Summary
+- **Problem**: [what to solve]
+- **Users**: [primary users]
+- **Value**: [expected outcomes]
+
+## Acceptance Criteria (Measurable)
+- [criterion] — [measurement method: agent-measured | user-supplied]
+
+## Constraints & Assumptions
+- [constraints]
+- [assumptions]
+
+## Risks & Unknowns
+- [risk/unknown] — [mitigation or next step]
+
+## Scope & Decomposition
+- **In Scope**: [items]
+- **Out of Scope**: [items]
+- **Decomposition Proposal**: [if applicable]
+
+## Documentation Plan (Initial)
+- Confirm whether `docs/PROJECT_DOCUMENTATION.md` exists; if not, plan to create it in Phase 2
+- Identify initial categories for `docs/<category>/` (e.g., client, server, general)
+- List missing docs to be authored in Phase 2
+```
+
+## Completion Checklist
+- [ ] Problem, users, value captured
+- [ ] Measurable acceptance with methods identified (agent-measured where feasible)
+- [ ] Risks and dependencies listed
+- [ ] Scope sized; decomposition proposed if needed
+- [ ] User approval obtained
+- [ ] Languages/stacks identified for quality standards
+
+## Phase Completion (Template)
+```
+PHASE COMPLETION VERIFICATION REQUIRED
+Phase Completed: Phase 1 — Intent & Scope
+Target Phase: Phase 2 — Technical Plan
+Deliverables Completed:
+- Intent & scope documented ✅
+- Measurable acceptance defined with measurement methods ✅
+- Risks and dependencies identified ✅
+USER CONFIRMATION REQUIRED
+```
+
+## Heuristics for Decomposition
+- Triggers from Workflow Orchestration: boundaries >3, cross-repo, >8 atomic changes, >5 files, non-measurable criteria
+
+## Applying Related Rules
+- Brevity: use action-first bullets and one focused question (see `@ai-collaboration-workflow/include/communication-brevity.mdc`)
+- Project knowledge: confirm or plan `docs/PROJECT_DOCUMENTATION.md` and categories; add README link in Phase 2 (see `@ai-collaboration-workflow/include/project-knowledge.mdc`)
+- Code quality: identify languages/stacks to create/update checklists in Phase 2 (see `@ai-collaboration-workflow/include/code-quality-standards.mdc`)
+- Execution: present phase completion verification and wait for confirmation (see `@ai-collaboration-workflow/core/workflow-execution-guide.mdc`)
+
+## Rule Dependencies
+@ai-collaboration-workflow/workflow-orchestration.mdc

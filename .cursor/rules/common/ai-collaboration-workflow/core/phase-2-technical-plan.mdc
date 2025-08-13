@@ -1,0 +1,82 @@
+---
+description: "Phase 2 rules — produce implementable technical plan with measurable checkpoints and exception-aware atomicity"
+globs: ["**/.cursor-workflows/*/2-technical-plan.md"]
+alwaysApply: false
+---
+
+# Phase 2: Technical Plan
+
+## Objective
+Convert intent and scope into an executable technical plan with workflow pseudo code, measurement strategy, and implementation sequence.
+
+## Deliverable Structure
+Create `2-technical-plan.md`:
+```markdown
+# Technical Plan: [Initiative]
+
+## Architecture Overview
+- System impact, data model, APIs, integrations
+
+## Workflow Pseudo Code
+// Use concrete function names and IO contracts
+
+## Measurement Strategy
+- Metrics table: metric, method (agent-measured | user-supplied), tooling/instrumentation, thresholds
+
+## References
+- Documentation index: `docs/PROJECT_DOCUMENTATION.md`
+- Quality standards: `docs/quality/QUALITY_OVERVIEW.md`
+
+## Implementation Sequence
+- Ordered steps with logical boundaries and exception notes (if >1 file required)
+
+## Testing Strategy
+- Unit, integration, E2E, error handling, performance
+
+## Rollback & Recovery
+- Code/config/data rollback paths
+
+## Dependencies
+- Prerequisites and external services
+
+## Documentation Tasks
+- Ensure `docs/PROJECT_DOCUMENTATION.md` exists with valid ToC links
+- Create or update category docs under `docs/<category>/` per @ai-collaboration-workflow/include/project-knowledge.mdc
+- Add/update `README.md` link to documentation
+```
+
+## Quality Gates
+- Complete pseudo code with concrete function names
+- Measurement strategy covers all acceptance criteria
+- Atomicity plan defined with any exceptions justified
+- Testing and rollback are specified
+- Senior review posture evident: alternatives evaluated with tradeoffs and recommendation captured
+ - Code quality standards created/updated under `docs/quality/` for all in-scope languages
+
+## Plan-as-Contract Notes
+- The finalized `2-technical-plan.md` is the execution contract for Phase 3
+- Include exact migration/SQL snippets where relevant; these must be followed verbatim unless a deviation is approved
+- Link each planned step to affected files and docs to ease verification
+
+## Phase Completion Template
+```
+PHASE COMPLETION VERIFICATION REQUIRED
+Phase Completed: Phase 2 — Technical Plan
+Target Phase: Phase 3 — Implementation
+Deliverables Completed:
+- Workflow pseudo code ✅
+- Measurement strategy with tooling ✅
+- Implementation sequence and atomicity notes ✅
+- Testing and rollback procedures ✅
+USER CONFIRMATION REQUIRED
+```
+
+## Applying Related Rules
+- Brevity: action-first bullets; one question at a time (see `@ai-collaboration-workflow/include/communication-brevity.mdc`)
+- Project knowledge: ensure `docs/PROJECT_DOCUMENTATION.md` exists; update category docs; README link (see `@ai-collaboration-workflow/include/project-knowledge.mdc`)
+- Code quality: create/update `docs/quality/**`; add quality gates (see `@ai-collaboration-workflow/include/code-quality-standards.mdc`)
+- Execution: follow phase patterns and verification prompts; do not proceed without confirmation (see `@ai-collaboration-workflow/core/workflow-execution-guide.mdc`)
+
+## Rule Dependencies
+@ai-collaboration-workflow/workflow-orchestration.mdc
+@development-guidelines.mdc

@@ -7,6 +7,20 @@
     <Version>1.0.0</Version>
     <Authors>KDG</Authors>
     <Description>Model Context Protocol (MCP) framework for exposing ASP.NET Core application functionality to AI agents like Microsoft Copilot Studio</Description>
+    
+    <!-- NuGet Package Metadata -->
+    <PackageId>KDG.MCP</PackageId>
+    <PackageTags>mcp;ai;copilot-studio;aspnetcore;model-context-protocol</PackageTags>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageProjectUrl>https://github.com/KDG-Development/KDG.MCP</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/KDG-Development/KDG-MCP</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageReleaseNotes>Initial release: MCP framework for ASP.NET Core with authentication support for Microsoft Copilot Studio integration</PackageReleaseNotes>
+    <Copyright>Copyright (c) 2025 KDG Development</Copyright>
+    <GeneratePackageOnBuild>false</GeneratePackageOnBuild>
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
   </PropertyGroup>
 
   <ItemGroup>
@@ -19,6 +33,10 @@
     <PackageReference Include="Swashbuckle.AspNetCore" Version="6.4.0" />
     <PackageReference Include="Microsoft.AspNetCore.Mvc.Core" Version="2.2.5" />
     <PackageReference Include="Microsoft.AspNetCore.Authorization" Version="8.0.8" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="README.md" Pack="true" PackagePath="\" />
   </ItemGroup>
 
 </Project>

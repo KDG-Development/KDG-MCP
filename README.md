@@ -6,6 +6,24 @@ Uses the modern Streamable HTTP transport for reliable, infrastructure-friendly 
 
 ## Installation
 
+### From NuGet (Recommended)
+
+```xml
+<PackageReference Include="KDG.MCP" Version="1.0.0" />
+```
+
+Or via Package Manager Console:
+```powershell
+Install-Package KDG.MCP
+```
+
+Or via .NET CLI:
+```bash
+dotnet add package KDG.MCP
+```
+
+### From Source (Development)
+
 ```xml
 <ProjectReference Include="path\to\KDG.MCP\KDG.MCP.csproj" />
 ```
@@ -151,3 +169,84 @@ Includes step-by-step Azure AD setup, Copilot Studio configuration, security bes
 - See the [Copilot Studio Integration Guide](docs/copilot-studio-integration.md#troubleshooting) for detailed troubleshooting
 
 Test tools at `/api/mcp/swagger` and review spec at `/api/mcp/openapi.json`
+
+## Development
+
+### Local Development Setup
+
+1. **Clone repository:**
+   ```bash
+   git clone https://github.com/KDG-Development/KDG-MCP.git
+   cd KDG-MCP
+   ```
+
+2. **Build project:**
+   ```bash
+   dotnet build
+   ```
+
+3. **Run tests:**
+   ```bash
+   dotnet test
+   ```
+
+4. **Create development package:**
+   ```bash
+   dotnet pack --configuration Debug --output ./packages
+   ```
+
+### Testing with Local Development
+
+**For active development and testing:**
+
+1. **Add project reference to your test project's `.csproj`:**
+   ```xml
+   <ItemGroup>
+     <ProjectReference Include="C:/path/to/KDG.MCP/KDG.MCP.csproj" />
+   </ItemGroup>
+   ```
+
+2. **Add using statement to your `Program.cs`:**
+   ```csharp
+   using KDG.MCP;
+   
+   var builder = WebApplication.CreateBuilder(args);
+   
+   // Add MCP services
+   builder.Services.AddKDGMCP("Your API - AI Integration");
+   
+   var app = builder.Build();
+   
+   // Map MCP endpoints
+   app.MapMcp();
+   
+   app.Run();
+   ```
+
+3. **Build and test:**
+   ```bash
+   dotnet build
+   dotnet run
+   ```
+
+**Benefits:**
+- Changes to KDG.MCP reflect immediately (no rebuild needed)
+- No NuGet package management complexity
+- Reliable across different environments
+
+### Package Publishing
+
+**Prerequisites:**
+- NuGet.org API key
+- Repository tagged with version number
+
+**Build and publish:**
+```bash
+# Build release package
+dotnet pack --configuration Release --output ./packages
+
+# Publish to NuGet.org
+dotnet nuget push packages/KDG.MCP.1.0.0.nupkg --api-key <your-api-key> --source https://api.nuget.org/v3/index.json
+```
+
+**Note:** Package includes preview dependencies (ModelContextProtocol packages). Production release should wait for stable MCP packages.

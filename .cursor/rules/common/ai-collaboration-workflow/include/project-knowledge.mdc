@@ -1,0 +1,133 @@
+---
+description: "Rules for autonomous project context gathering and persistent documentation for agent and human consumption"
+globs: 
+alwaysApply: false
+---
+
+# Project Knowledge Management Rules
+
+## Purpose
+Enable the agent to autonomously discover, compose, and maintain project knowledge that is persistent in-repo, scalable beyond agent context limits, and easily scannable by both agents and users. Applies to consumer projects, not this repository.
+
+## Storage Location (Persisted — do NOT gitignore)
+- Root index: `docs/PROJECT_DOCUMENTATION.md`
+- Knowledge folders: `docs/<category>/` (choose categories that fit the project, e.g., `client`, `server`, `general`, `infra`, `ops`, `data`, `security`)
+
+## Root Index: docs/PROJECT_DOCUMENTATION.md (Template)
+```markdown
+# Project Documentation
+
+## Overview
+[Helpful project overview documentation]
+
+## Table of Contents
+1. [Business Rules](general/business-rules.md)
+2. [Sending Emails](server/sending-emails.md)
+3. [Storing Files](general/storing-files.md)
+3. [Database Migrations](general/database-migrations.md)
+3. [Running the app locally](general/local-development.md)
+3. [Deployments](general/deployments.md)
+[...etc]
+
+Note: Use categories and paths that reflect the actual project structure (e.g., `client/`, `server/`, `general/`, `infra/`, `ops/`, `data/`, `security/`). Only include links that exist.
+
+## How to Contribute
+- Update the relevant file(s) and cross-link from this index
+- Keep summaries concise; move details into sub-docs
+```
+
+## Sub-Docs: Templates and Category Examples
+
+### Document Template (any category)
+```markdown
+# [Title]
+
+## Summary
+- 3–7 bullets with the key points
+
+## Details
+- Sections as needed
+```
+
+### Project Summary Template (recommended path)
+`docs/<category>/PROJECT_SUMMARY.md` — concise, machine-friendly summary (< 1500 tokens)
+```markdown
+# Project Summary
+## Quick Facts
+- Stack: [...]
+- Entry points: [...]
+- Key domains: [...]
+
+## Golden Paths
+- Local dev: [...]
+- Tests: [...]
+- Build/deploy: [...]
+
+## High-Risk Areas
+- [area] — [risk]
+
+## Pointers
+- Business rules: [relative link]
+- Architecture: [relative link]
+- Dependencies: [relative link]
+```
+
+### Example Categories and Docs
+- `docs/client/error-types.md`
+- `docs/server/controller-model-validation.md`
+- `docs/general/impossible-state.md`
+- `docs/infra/performance-and-observability.md`
+- `docs/security/security.md`
+
+## Decision Capture
+- Do not maintain a separate decisions log; consider the current state of documentation as the source of truth
+- When a meaningful decision is made, update the relevant document’s narrative to reflect the decision and its consequences
+
+## Autonomous Discovery (Read-Only First)
+When entering a new repository:
+- Read: `README*`, `docs/PROJECT_DOCUMENTATION.md`, `docs/**`, package and workspace manifests, lockfiles, env examples, scripts, CI configs
+- Map stack: frameworks, entry points, build/test commands
+- Identify missing docs vs required set above; propose creation
+- Ask targeted questions for gaps (examples, edge cases, constraints)
+
+## Update Triggers
+- End of Phase 2: create or update required docs (at least `docs/PROJECT_DOCUMENTATION.md` and a `PROJECT_SUMMARY.md` in the most relevant category)
+ - After each Phase 3 change: update impacted docs so that decisions are reflected in the narrative and examples
+
+## Naming and Categorization Guidelines
+- Use lowercase kebab-case filenames (e.g., `controller-model-validation.md`)
+- Prefer category folders that mirror the architecture and ownership boundaries (e.g., `client`, `server`, `infra`, `ops`, `data`, `security`, `general`)
+- Place docs close to their context; link from the root index
+- Avoid duplicates; cross-link instead
+
+## Repository Constraints
+- The `docs/` folder root MUST contain exactly one Markdown file: `PROJECT_DOCUMENTATION.md`. Place all other documents under `docs/project/` subfolders
+- Ensure `docs/PROJECT_DOCUMENTATION.md` contains working relative Markdown links to all related files
+
+## README Integration
+- Ensure repository `README.md` exists; if missing, create it
+- Add a prominent link to `docs/PROJECT_DOCUMENTATION.md` in `README.md` under a “Documentation” section
+- Maintain this link when `docs/` structure changes
+
+## Scalability & Scannability
+- Keep `PROJECT_SUMMARY.md` compact and cross-link to deeper docs
+- Use consistent headings and short lists; prefer multiple files over monoliths
+- Start each doc with a 3–7 bullet summary; include a link back to the root index
+- Use YAML front matter for tags where helpful
+
+## Safety & Hygiene
+- Never commit secrets; provide `.env.example` with placeholders
+- Mark user-supplied metrics vs agent-measured
+- For multi-repo initiatives, include pointers to external repos and shared docs
+
+## Success Criteria
+- Required docs exist and are maintained
+- Root index provides a complete, scannable ToC
+- Summary file within context budget links to all key areas
+ - Significant decisions are reflected in the relevant documentation narratives
+ - `docs/` root has only `PROJECT_DOCUMENTATION.md`; all links resolve
+ - `README.md` includes a link to `docs/PROJECT_DOCUMENTATION.md`
+
+## Rule Dependencies
+@ai-collaboration-workflow/workflow-orchestration.mdc
+@workflow-execution-guide.mdc
